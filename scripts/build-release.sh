@@ -8,7 +8,8 @@ OUT_DIR="${1:-$ROOT/dist}"
 VERSION="${VERSION:-$(git -C "$ROOT" describe --tags --always --dirty)}"
 COMMIT="$(git -C "$ROOT" rev-parse --short HEAD)"
 BUILD_DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-BIN="$OUT_DIR/cli-proxy-api"
+BIN="$OUT_DIR/cli-proxy-api-linux-amd64"
+SUMS="$OUT_DIR/cli-proxy-api-SHA256SUMS"
 
 mkdir -p "$OUT_DIR"
 
@@ -30,5 +31,5 @@ if ! nm -D "$BIN" 2>/dev/null | grep -q 'dlopen' && ! strings "$BIN" | grep -q '
 fi
 "$BIN" --help 2>&1 | head -n 5 || true
 
-(cd "$OUT_DIR" && sha256sum "$(basename "$BIN")" > SHA256SUMS)
-cat "$OUT_DIR/SHA256SUMS"
+(cd "$OUT_DIR" && sha256sum "$(basename "$BIN")" > "$(basename "$SUMS")")
+cat "$SUMS"
